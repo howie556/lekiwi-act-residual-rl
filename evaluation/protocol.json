@@ -1,0 +1,13 @@
+{
+  "time": "2026-12-16T14:31:56.620586+08:00",
+  "eligible": [
+    "r1h22",
+    "v5h22",
+    "v7h22"
+  ],
+  "cohort": "810000..810079, same 80, B vs C, only frozen complete ABCD20+BC60, raised grasp height and gain .85 fixed",
+  "ranking": "C complete successes, then fewer total collisions+knocks+drops, then ACT-only wins in common dev20, then paired gain over B",
+  "test_n": 150,
+  "holdout": "fresh after selection. Directory identifier final100 denotes original minimum. All 150 seeds count. Two-sided exact McNemar C vs B.",
+  "freeze": "17:00 +08:00"
+}

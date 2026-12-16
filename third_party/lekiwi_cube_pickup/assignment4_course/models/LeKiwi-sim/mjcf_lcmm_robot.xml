@@ -1,0 +1,588 @@
+<mujoco model="mjcf_lcmm_robot">
+    <compiler angle="radian" />
+    <asset>
+        <!-- Standard MuJoCo checkered-floor texture/material (2026-08-24) -- the floor plane's
+             own flat gray color was nearly indistinguishable from the viewer's background. -->
+        <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4"
+                 rgb2="0.1 0.15 0.2" markrgb="0.8 0.8 0.8" width="300" height="300"/>
+        <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.1"/>
+        <mesh name="drive_motor_mount-v4-3" file="meshes/drive_motor_mount-v4-3.stl" scale="0.001 0.001 0.001" />
+        <mesh name="base_plate_layer1-v5-1" file="meshes/base_plate_layer1-v5-1.stl" scale="0.001 0.001 0.001" />
+        <mesh name="ST3215_Servo_Motor-v1-2" file="meshes/ST3215_Servo_Motor-v1-2.stl" scale="0.001 0.001 0.001" />
+        <mesh name="3_8-Hex-Bore-Plastic-VersaHub-217-5828-v2-2" file="meshes/3_8-Hex-Bore-Plastic-VersaHub-217-5828-v2-2.stl" scale="0.001 0.001 0.001" />
+        <mesh name="4-Omni-Directional-Wheel_Single_Body-v1-2" file="meshes/simplify_4-Omni-Directional-Wheel_Single_Body-v1-2.stl" scale="0.001 0.001 0.001" />
+        <mesh name="drive_motor_mount-v4-2" file="meshes/drive_motor_mount-v4-2.stl" scale="0.001 0.001 0.001" />
+        <mesh name="ST3215_Servo_Motor-v1-1" file="meshes/ST3215_Servo_Motor-v1-1.stl" scale="0.001 0.001 0.001" />
+        <mesh name="3_8-Hex-Bore-Plastic-VersaHub-217-5828-v2-1" file="meshes/3_8-Hex-Bore-Plastic-VersaHub-217-5828-v2-1.stl" scale="0.001 0.001 0.001" />
+        <mesh name="4-Omni-Directional-Wheel_Single_Body-v1-1" file="meshes/simplify_4-Omni-Directional-Wheel_Single_Body-v1-1.stl" scale="0.001 0.001 0.001" />
+        <mesh name="drive_motor_mount-v4-1" file="meshes/drive_motor_mount-v4-1.stl" scale="0.001 0.001 0.001" />
+        <mesh name="ST3215_Servo_Motor-v1" file="meshes/ST3215_Servo_Motor-v1.stl" scale="0.001 0.001 0.001" />
+        <mesh name="3_8-Hex-Bore-Plastic-VersaHub-217-5828-v2" file="meshes/3_8-Hex-Bore-Plastic-VersaHub-217-5828-v2.stl" scale="0.001 0.001 0.001" />
+        <mesh name="4-Omni-Directional-Wheel_Single_Body-v1" file="meshes/simplify_4-Omni-Directional-Wheel_Single_Body-v1.stl" scale="0.001 0.001 0.001" />
+        <mesh name="servo_controller_mount-v1" file="meshes/servo_controller_mount-v1.stl" scale="0.001 0.001 0.001" />
+        <mesh name="lipo_battery_mount-v1" file="meshes/lipo_battery_mount-v1.stl" scale="0.001 0.001 0.001" />
+        <mesh name="Battery---Battery-5.2-Ah-DC5521-Plug-v2" file="meshes/Battery---Battery-5.2-Ah-DC5521-Plug-v2.stl" scale="0.001 0.001 0.001" />
+        <mesh name="94868A713_NO-THREADS_Female-Threaded-Hex-Standoff" file="meshes/94868A713_NO-THREADS_Female-Threaded-Hex-Standoff.stl" scale="0.001 0.001 0.001" />
+        <mesh name="base_plate_layer2-v1" file="meshes/base_plate_layer2-v1.stl" scale="0.001 0.001 0.001" />
+        <mesh name="Bottom-V2-v3" file="meshes/Bottom-V2-v3.stl" scale="0.001 0.001 0.001" />
+        <mesh name="Top-V2-v2" file="meshes/Top-V2-v2.stl" scale="0.001 0.001 0.001" />
+        <mesh name="Camera-Mount-v6" file="meshes/Camera-Mount-v6.stl" scale="0.001 0.001 0.001" />
+        <mesh name="Camera-Model-v3" file="meshes/Camera-Model-v3.stl" scale="0.001 0.001 0.001" />
+        <mesh name="Base_08q-v1" file="meshes/Base_08q-v1.stl" scale="0.001 0.001 0.001" />
+        <mesh name="WaveShare_Mounting_Plate_01d-v1" file="meshes/WaveShare_Mounting_Plate_01d-v1.stl" scale="0.001 0.001 0.001" />
+        <mesh name="Rotation_Pitch_08i-v1" file="meshes/Rotation_Pitch_08i-v1.stl" scale="0.001 0.001 0.001" />
+        <mesh name="STS3215_03a-v1-4" file="meshes/STS3215_03a-v1-4.stl" scale="0.001 0.001 0.001" />
+        <mesh name="SO_ARM100_08k_Asym_Mirror_Clip-v1" file="meshes/SO_ARM100_08k_Asym_Mirror_Clip-v1.stl" scale="0.001 0.001 0.001" />
+        <mesh name="Passive_Horn_01-v1" file="meshes/Passive_Horn_01-v1.stl" scale="0.001 0.001 0.001" />
+        <mesh name="STS3215_03a-v1-3" file="meshes/STS3215_03a-v1-3.stl" scale="0.001 0.001 0.001" />
+        <mesh name="SO_ARM100_08k_116_Square-v1" file="meshes/SO_ARM100_08k_116_Square-v1.stl" scale="0.001 0.001 0.001" />
+        <mesh name="STS3215_03a-v1-2" file="meshes/STS3215_03a-v1-2.stl" scale="0.001 0.001 0.001" />
+        <mesh name="SO_ARM100_08k_Mirror-v1" file="meshes/SO_ARM100_08k_Mirror-v1.stl" scale="0.001 0.001 0.001" />
+        <mesh name="STS3215_03a-v1-1" file="meshes/STS3215_03a-v1-1.stl" scale="0.001 0.001 0.001" />
+        <mesh name="Wrist_Roll_Pitch_08i-v1" file="meshes/Wrist_Roll_Pitch_08i-v1.stl" scale="0.001 0.001 0.001" />
+        <mesh name="STS3215_03a_Wrist_Roll-v1" file="meshes/STS3215_03a_Wrist_Roll-v1.stl" scale="0.001 0.001 0.001" />
+        <mesh name="Wrist_Roll_08c-v1" file="meshes/Wrist_Roll_08c-v1.stl" scale="0.001 0.001 0.001" />
+        <mesh name="STS3215_03a-v1" file="meshes/STS3215_03a-v1.stl" scale="0.001 0.001 0.001" />
+        <mesh name="Moving_Jaw_08d-v1" file="meshes/Moving_Jaw_08d-v1.stl" scale="0.001 0.001 0.001" />
+        <!-- Swapped in from the official SO-ARM100 repo (2026-08-21) to replace this model's
+             own hand-authored Jaw joint, which never worked correctly (fabricated ~348 degree
+             range, no verified real proportions). Already in meters, unlike this file's other
+             meshes -- SO-101's own MJCF applies no scale to it either. -->
+        <mesh name="moving_jaw_so101_v1" file="meshes/moving_jaw_so101_v1.stl" />
+        <mesh name="94868A713_NO-THREADS_Female-Threaded-Hex-Standoff-1" file="meshes/94868A713_NO-THREADS_Female-Threaded-Hex-Standoff-1.stl" scale="0.001 0.001 0.001" />
+        <mesh name="94868A713_NO-THREADS_Female-Threaded-Hex-Standoff-2" file="meshes/94868A713_NO-THREADS_Female-Threaded-Hex-Standoff-2.stl" scale="0.001 0.001 0.001" />
+        <mesh name="94868A713_NO-THREADS_Female-Threaded-Hex-Standoff-3" file="meshes/94868A713_NO-THREADS_Female-Threaded-Hex-Standoff-3.stl" scale="0.001 0.001 0.001" />
+        <mesh name="drive_motor_mount-v4" file="meshes/drive_motor_mount-v4.stl" scale="0.001 0.001 0.001" />
+    </asset>
+
+    <default>
+        <!-- Root default (applies to any geom without an explicit class -- i.e. nearly all of
+             this model's 47 geoms, since only 4 actually opt into the visual/collision class
+             system defined below). Found 2026-08-20: without this, those 43 un-classed geoms
+             collide with each other using their full detailed STL meshes, which repeatedly
+             self-intersect at various joint-angle combinations (found so far: the wheel
+             motor/hub assemblies, Rotation_Pitch vs. Base/servo-housing/Passive_Horn, Base vs.
+             a mirror clip past ~100deg of Rotation, and two more pairs that only appeared during
+             live multi-joint teleop). Each was fixable one at a time via <contact><exclude>, but
+             new ones kept appearing in different joint-angle combinations -- this model was
+             never actually built with self-collision in mind (the "collision" class below is
+             defined but unused by anything). There's currently no floor/external object in this
+             file, so disabling contact by default has no functional cost; if floor/object
+             contact is added later, give those specific geoms an explicit class that re-enables
+             contype/conaffinity rather than reverting this. -->
+        <geom contype="0" conaffinity="0"/>
+        <default class="so_arm100">
+            <joint frictionloss="0.1" armature="0.1"/>
+            <position kp="50" dampratio="1" forcerange="-80 80" ctrlrange="-3.14158 3.14158"/>
+            <default class="Rotation">
+                <!-- damping dropped 15->2 (2026-08-21), same reasoning as the Jaw fix: this was
+                     added early in the project for the OLD anti-shake attempt and already noted
+                     then to have "no visible effect" on shaking -- it's the only other joint that
+                     got this leftover treatment, and was adding response lag on top of the kp=150
+                     bump below. -->
+                <joint axis="0 1 0" range="-3 3" damping="2"/>
+            </default>
+            <default class="Pitch">
+                <joint axis="0 0 1" range="-3.14158 3.14"/>
+            </default>
+            <default class="Elbow">
+                <joint axis="0 0 1" range="-3.14 3.14158"/>
+            </default>
+            <default class="Wrist_Pitch">
+                <!-- Widened from 3.14 to 3.4 (2026-08-20): the offset that correctly maps the
+                     leader's wrist_flex=0 (true L-shape reference, verified live) to this
+                     joint's ~80deg target is correct, but normal wrist movement during real use
+                     regularly sends wrist_flex to around -102deg, which computes a target of
+                     ~182deg -- just past the old 180deg (3.14 rad) ceiling, pinning the joint
+                     and desyncing the whole downstream wrist/gripper pose from the real arm.
+                     The actuator's own ctrlrange (see <position> below) needs widening to match,
+                     since the shared so_arm100 default clamps ctrl to +-pi regardless of the
+                     joint's own range. -->
+                <joint axis="1 0 0" range="-3.0 3.4"/>
+                <position ctrlrange="-3.4 3.4"/>
+            </default>
+            <default class="Wrist_Roll">
+                <!-- CORRECTED 2026-08-24: the previous "no real physical hard stop, continuous
+                     joint" assumption below was wrong. Hand-testing with torque disabled found a
+                     real, single-sided mechanical hard stop, reproduced rock-steady at -105 deg
+                     (leader-degree convention) across 3 independent tests -- almost certainly a
+                     cable/wire-wrap limit. Confirmed asymmetric: a positive-direction sweep found
+                     no stop within the leader-degree software's own +-180 representable window
+                     (LeRobot's DEGREES normalization has no wraparound handling, so going "the
+                     long way around" to the same physical stop isn't safely reachable via this
+                     degree convention anyway -- see leader_arm_node.py's WRIST_ROLL_CLAMP).
+                     Range here re-derived from that same asymmetric leader-degree clamp
+                     (-100 to +160, see WRIST_ROLL_CLAMP in leader_arm_node.py/hw_bridge_node.py),
+                     converted through sim_deg = -leader_deg + 180, with 5 deg extra margin
+                     outside the actuator's own ctrlrange below (20-280 deg). -->
+                <!-- Shifted +90 deg 2026-09-25 along with the ctrlrange below (offset 180 -> 270). -->
+                <joint axis="0 0 1" range="1.83260 6.54499"/>
+            </default>
+            <default class="Jaw">
+                <!-- Real range from the official SO-ARM100 gripper joint (2026-08-21), replacing
+                     this model's fabricated -3.14/3.0 (~348 degree) range -- see the body swap
+                     below for the matching mesh replacement.
+                     damping dropped 15->2 (2026-08-21): this was added early in the project for
+                     the OLD mesh's shake problem and was already noted then to have "no visible
+                     effect" on that. For the light (0.16kg) gripper body, 15 was large enough to
+                     visibly slow its response to a leader-driven position target, independent of
+                     the forcerange fix above -- damping resists velocity directly, on top of the
+                     actuator's own dampratio=1 critical-damping term. Left a small nonzero value
+                     rather than 0 to avoid reintroducing jitter. -->
+                <joint axis="0 0 1" range="-0.17453297762778586 1.7453291995659765" damping="2"/>
+            </default>
+            <default class="visual">
+                <geom type="mesh" contype="0" conaffinity="0" density="0" group="2" material="orange"/>
+                <default class="motor_visual">
+                    <geom material="black"/>
+                </default>
+            </default>
+            <default class="collision">
+                <geom group="3" type="mesh"/>
+                <default class="finger_collision">
+                    <geom type="box" solimp="2 1 0.01" solref="0.01 1" friction="1 0.005 0.0001"/>
+                </default>
+            </default>
+        </default>
+    </default>
+
+
+    <actuator>
+        <!-- Base drive motors: VELOCITY servos (ctrl = wheel speed, rad/s), like the real STS3215 wheels,
+             which LeRobot runs in velocity mode. Changed 2026-09-25 from <motor> (ctrl = torque): with raw
+             torque, the lightly loaded back wheel (~4 N of the ~48 N weight) spun up freely while the two
+             heavily loaded front wheels (~21 N each) stayed below static friction at keyboard speeds, so the
+             front wheels didn't visibly turn. A velocity servo holds the commanded speed whatever the load.
+             kv=3 with armature 0.01 on the wheel joints (a stand-in for the geared servo's rotor inertia) is
+             stable with the default Euler integrator (headless-tested kv 0.5-5: kv >= 2 tracks within ~3%).
+             forcerange +-3 N*m ~ the STS3215's stall torque at 12 V. -->
+        <velocity name="drive_motor_1" joint="ST3215_Servo_Motor-v1-2_Hub---Servo" kv="3" forcerange="-3 3" />
+        <velocity name="drive_motor_2" joint="ST3215_Servo_Motor-v1-1_Hub-2---Servo" kv="3" forcerange="-3 3" />
+        <velocity name="drive_motor_3" joint="ST3215_Servo_Motor-v1_Revolute-40" kv="3" forcerange="-3 3" />
+
+        <!-- Arm joints -->
+        <!-- Rotation gets a higher kp (150 vs the so_arm100 default 50) than the other arm
+             joints -- it carries the whole downstream arm's rotational inertia about the yaw
+             axis, so the shared default gain left it noticeably sluggish/laggy (measured
+             2026-08-20: still 4deg short of a 30deg step after 0.8s at kp=50, vs. settled within
+             0.5s and no overshoot at kp=150, well under the 80 N*m forcerange limit). -->
+        <!-- ctrlrange on these 5 (all but Jaw, which has its own override below) added
+             2026-08-24. Before this, all 5 non-gripper actuators inherited the shared so_arm100
+             default of +-3.14158 regardless of the real joint's actual travel, so the MuJoCo
+             viewer's own Control-panel sliders let you drag every arm joint through a near-full
+             circle even though the real robot can't follow that far.
+             Rotation/Pitch/Elbow/Wrist_Pitch: values computed from my_lekiwi.json's real
+             calibrated range_min/range_max (ticks, 4096/rev) converted through this file's
+             leader-degree<->sim-radian mapping (see ARM_OFFSET_DEG/ARM_SIGN in bridge_node.py),
+             each clamped so it never exceeds this joint's own physical <joint range=...> above
+             (left untouched -- that's mesh/collision-derived, not something to casually widen).
+             Wrist_Roll: genuinely a continuous-rotation joint on the real robot (no physical hard
+             stop, see my_lekiwi.json's arm_wrist_roll range_min/max spanning the full 0-4095 tick
+             circle) -- but hw_bridge_node.py's DEGREE_CLAMP still silently caps every relayed
+             command at +-160 deg regardless of joint. First attempt left this one unbounded,
+             reasoning "it's continuous, no fix needed" -- wrong: that made the sim slider let you
+             ask for up to 180 deg, a request the real robot's own safety clamp would silently cut
+             down to 160, so what you saw in the sim didn't match what actually happened on the
+             real robot (confirmed live: sim commanded 180 deg, real settled at ~158). +-160 here
+             matches the true effective ceiling, not the joint's own (irrelevant) physical range. -->
+        <position class="Rotation" name="Rotation" joint="Rotation" kp="150" ctrlrange="-2.00713 2.00713"/>
+        <position class="Pitch" name="Pitch" joint="Pitch" ctrlrange="-3.14158 0.17453"/>
+        <position class="Elbow" name="Elbow" joint="Elbow" ctrlrange="-0.08727 3.14158"/>
+        <position class="Wrist_Pitch" name="Wrist_Pitch" joint="Wrist_Pitch" ctrlrange="-0.34907 3.14159"/>
+        <!-- CORRECTED 2026-08-24 (was "0.34907 5.93412", a symmetric +-160 deg around the 180
+             reference -- wrong, see the class="Wrist_Roll" joint range above for the real
+             asymmetric hand-found hard stop). Matches WRIST_ROLL_CLAMP (-100/+160 leader-degree)
+             in leader_arm_node.py/hw_bridge_node.py, converted via sim_deg = -leader_deg + 180. -->
+        <!-- Re-centered 2026-09-25 for bridge_node's wrist_roll offset 270 (was 180): same -100/+160
+             leader-degree window, now via sim_deg = -leader_deg + 270 -> 110..370 deg. -->
+        <position class="Wrist_Roll" name="Wrist_Roll" joint="Wrist_Roll" ctrlrange="1.91986 6.45772"/>
+        <!-- ctrlrange overridden 2026-08-21 to match the real joint range (was the shared
+             so_arm100 default of +-pi, way past the actual mechanical limits). forcerange was
+             also briefly set to the official SO-101 gripper's real spec (-3.35/3.35 N*m) but that
+             made it visibly lag behind the other 5 joints, which all run on the shared -80/80
+             default -- this model isn't torque-realistic anywhere else, so singling out the
+             gripper as "realistic" just made it the slow outlier. Left on the shared default. -->
+        <position class="Jaw" name="Jaw" joint="Jaw" ctrlrange="-0.17453 1.74533"/>
+    </actuator>
+
+    <worldbody>
+        <light directional="true" pos="-0.5 0.5 3" dir="0 0 -1" />
+        <!-- Floor added 2026-08-24 for pure-sim driving tests. contype/conaffinity explicitly
+             re-enabled (the file-wide default at the top disables both for every geom, to avoid
+             this model's self-collision mess -- see that comment). Root Z position of the root
+             body below (base_plate_layer1-v5-1) was set precisely via forward-kinematics
+             measurement so the wheel collision spheres rest a hair above this plane, not
+             penetrating it (a penetrating start causes a violent first-step "pop").
+             conaffinity is a 2-bit mask: bit 0 (value 1) matches the wheel spheres and the
+             target block, bit 1 (value 2) matches the new arm-floor collision proxies added
+             below -- kept as a separate bit so those proxies collide with the floor but NOT
+             with each other or with the wheels/block, avoiding reopening this model's
+             extensively-documented self-collision mess. -->
+        <geom name="floor" type="plane" size="3 3 0.1" pos="0 0 0" material="groundplane"
+              contype="1" conaffinity="3" friction="1 0.005 0.0001"/>
+        <!-- Block target added 2026-08-24 for manual driving/manipulation practice. Free body,
+             resting on the floor a short distance in front of the robot's start pose. -->
+        <body name="target_block" pos="0.4 0.0 0.025">
+            <freejoint name="target_block_free"/>
+            <geom name="target_block_geom" type="box" size="0.025 0.025 0.025" rgba="0.2 0.5 0.9 1"
+                  contype="1" conaffinity="1" friction="0.8 0.005 0.0001" mass="0.05"/>
+        </body>
+        <body name="base_plate_layer1-v5-1" pos="0.0 0.0 0.03495" euler="-0.0 0.0 -0.0">
+            <freejoint name="base_free"/>
+            <site name="red_sphere" pos="0 0 0" size="0.01" rgba="1 0 0 1" type="sphere"/>
+            <geom name="base_plate_layer1-v5-1_geom" type="mesh" mesh="base_plate_layer1-v5-1" pos="0 0 0" euler="0 0 0" />
+            <inertial mass="0.4867156087"pos="-4.730687660675253e-15 -2.7155537377808555e-05 -0.0035000000000000005" fullinertia="0.001409277472 0.001407110239 0.002812412867 3.361833263e-17 4.462208381e-21 6.6174449e-24" />
+            <body name="drive_motor_mount-v4-3" pos="-0.020610000007450578 -0.09 0.0020000000000000018" euler="-0.0 0.0 -1.5707963267948966">
+                <geom name="drive_motor_mount-v4-3_geom" type="mesh" mesh="drive_motor_mount-v4-3" pos="0 0 0" euler="0 0 0" />
+                <inertial mass="0.008971004298"pos="0.00017900181977195112 -0.0006914486154622601 0.0004348187449640745" fullinertia="8.058885664e-07 9.753210616e-07 1.722680455e-06 -3.622046347e-09 -8.675461487e-09 2.719421187e-08" />
+                <body name="ST3215_Servo_Motor-v1-2" pos="0.00959999999999999 -0.004889999992549421 0.01436" euler="-6.123233995736766e-17 0.0 -1.5707963267948968">
+                    <geom name="ST3215_Servo_Motor-v1-2_geom" type="mesh" mesh="ST3215_Servo_Motor-v1-2" pos="0 0 0" euler="0 0 0" />
+                    <inertial mass="0.01647407405"pos="-0.014664257020729004 -0.008722816656342332 1.2191853053420506e-06" fullinertia="2.575227097e-06 3.478422914e-06 4.553937246e-06 2.987895428e-08 -4.499717319e-10 2.221375363e-10" />
+                    <body name="3_8-Hex-Bore-Plastic-VersaHub-217-5828-v2-2" pos="-0.025500000000000002 0.011187500000000003 2.220446049250313e-18" euler="-1.5707963267948966 1.5192908393215678e-64 3.141592653589793">
+                        <joint name="ST3215_Servo_Motor-v1-2_Hub---Servo" type="hinge" armature="0.01" axis="6.887535064975403e-49 -3.749399456654644e-33 1.0" pos="-4.4408920985006255e-18 -3.469446951953615e-18 -0.0015874999999999917" />
+                        <geom name="3_8-Hex-Bore-Plastic-VersaHub-217-5828-v2-2_geom" type="mesh" mesh="3_8-Hex-Bore-Plastic-VersaHub-217-5828-v2-2" pos="0 0 0" euler="0 0 0" />
+                        <inertial mass="0.02166374027"pos="8.50877658112488e-09 7.358945011137765e-09 0.0023811166424899887" fullinertia="3.07407294e-06 3.074069018e-06 5.727944504e-06 -7.979182373e-13 4.389980067e-13 3.796655508e-13" />
+                        <body name="4-Omni-Directional-Wheel_Single_Body-v1-2" pos="-2.453269466693399e-18 0.0 0.0174625" euler="-3.141592653589793 -1.5192908393215678e-64 -0.2617993877991494">
+                            <geom name="4-Omni-Directional-Wheel_Single_Body-v1-2_geom" type="mesh" mesh="4-Omni-Directional-Wheel_Single_Body-v1-2" pos="0 0 0" euler="0 0 0" />
+                            <!-- True omni-wheel roller physics added 2026-08-24, replacing the single -->
+                            <!-- collision sphere. 8 small passive rollers ring the rim (radius 0.0508m, -->
+                            <!-- matches the mesh bbox), each a free hinge about its own tangent-to-rim -->
+                            <!-- axis (computed: main wheel axis = local Z here, so roller i at angle -->
+                            <!-- theta has pos=(R cos theta, R sin theta, 0), spin axis=(-sin theta, cos -->
+                            <!-- theta, 0) -- this is what actually lets an omni wheel slide sideways -->
+                            <!-- while still rolling forward when driven, unlike a single rigid sphere. -->
+                            <!-- contype=1/conaffinity=0: collides with the floor (conaffinity includes -->
+                            <!-- bit 1) but not with sibling rollers on the same wheel (all share -->
+                            <!-- conaffinity=0, so no roller-vs-roller pair can ever match). -->
+                            <body name="roller_2_0" pos="0 0 0">
+                                <joint name="roller_2_0_joint" type="hinge" pos="0.050800 0.000000 0" axis="-0.000000 1.000000 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="0.050800 -0.019000 0 0.050800 0.019000 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <body name="roller_2_1" pos="0 0 0">
+                                <joint name="roller_2_1_joint" type="hinge" pos="0.035921 0.035921 0" axis="-0.707107 0.707107 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="0.049356 0.022486 0 0.022486 0.049356 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <body name="roller_2_2" pos="0 0 0">
+                                <joint name="roller_2_2_joint" type="hinge" pos="0.000000 0.050800 0" axis="-1.000000 0.000000 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="0.019000 0.050800 0 -0.019000 0.050800 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <body name="roller_2_3" pos="0 0 0">
+                                <joint name="roller_2_3_joint" type="hinge" pos="-0.035921 0.035921 0" axis="-0.707107 -0.707107 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="-0.022486 0.049356 0 -0.049356 0.022486 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <body name="roller_2_4" pos="0 0 0">
+                                <joint name="roller_2_4_joint" type="hinge" pos="-0.050800 0.000000 0" axis="-0.000000 -1.000000 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="-0.050800 0.019000 0 -0.050800 -0.019000 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <body name="roller_2_5" pos="0 0 0">
+                                <joint name="roller_2_5_joint" type="hinge" pos="-0.035921 -0.035921 0" axis="0.707107 -0.707107 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="-0.049356 -0.022486 0 -0.022486 -0.049356 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <body name="roller_2_6" pos="0 0 0">
+                                <joint name="roller_2_6_joint" type="hinge" pos="-0.000000 -0.050800 0" axis="1.000000 -0.000000 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="-0.019000 -0.050800 0 0.019000 -0.050800 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <body name="roller_2_7" pos="0 0 0">
+                                <joint name="roller_2_7_joint" type="hinge" pos="0.035921 -0.035921 0" axis="0.707107 0.707107 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="0.022486 -0.049356 0 0.049356 -0.022486 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <inertial mass="0.3385713521"pos="-7.105207895657716e-08 -1.1369917947312704e-07 -1.2090586078983279e-08" fullinertia="0.0002734050094 0.000273402712 0.0004699531875 -1.311285506e-09 1.011682588e-10 2.501121372e-11" />
+                        </body>
+                    </body>
+                </body>
+            </body>
+            <body name="drive_motor_mount-v4-2" pos="0.08824728634432479 0.027151216421550314 0.001999999999999993" euler="-0.0 0.0 0.5235987755982997">
+                <geom name="drive_motor_mount-v4-2_geom" type="mesh" mesh="drive_motor_mount-v4-2" pos="0 0 0" euler="0 0 0" />
+                <inertial mass="0.008971004298"pos="0.00017900181977194513 -0.0006914486154622601 0.00043481874496407525" fullinertia="8.058885664e-07 9.753210616e-07 1.722680455e-06 -3.622046347e-09 -8.675461487e-09 2.719421187e-08" />
+                <body name="ST3215_Servo_Motor-v1-1" pos="0.010400000000000081 -0.004889999992549394 0.014359999999999984" euler="-6.406864442435952e-17 -7.857775794700331e-16 -1.570796326794897">
+                    <geom name="ST3215_Servo_Motor-v1-1_geom" type="mesh" mesh="ST3215_Servo_Motor-v1-1" pos="0 0 0" euler="0 0 0" />
+                    <inertial mass="0.01647407405"pos="-0.014664257020728995 -0.008722816656342374 1.2191853053600496e-06" fullinertia="2.575227097e-06 3.478422914e-06 4.553937246e-06 2.987895428e-08 -4.499717319e-10 2.221375363e-10" />
+                    <body name="3_8-Hex-Bore-Plastic-VersaHub-217-5828-v2-1" pos="-0.02550000000000004 0.011187499999999986 0.0" euler="-1.5707963267948966 2.220446049250324e-16 1.6021677874353734e-16">
+                        <joint name="ST3215_Servo_Motor-v1-1_Hub-2---Servo" type="hinge" armature="0.01" axis="-2.018922194424455e-07 5.551115123125783e-17 0.9999996503124177" pos="1.0279185592260934e-07 6.850769951327593e-18 -0.0015873219592831226" />
+                        <geom name="3_8-Hex-Bore-Plastic-VersaHub-217-5828-v2-1_geom" type="mesh" mesh="3_8-Hex-Bore-Plastic-VersaHub-217-5828-v2-1" pos="0 0 0" euler="0 0 0" />
+                        <inertial mass="0.02166374027"pos="8.508776579152501e-09 7.358945011269938e-09 0.0023811166424899787" fullinertia="3.07407294e-06 3.074069018e-06 5.727944504e-06 -7.97918242e-13 4.389979966e-13 3.796655438e-13" />
+                        <body name="4-Omni-Directional-Wheel_Single_Body-v1-1" pos="-8.88178419700111e-18 3.3306690738754695e-17 0.01746250000000007" euler="3.141592653589793 5.5511151231257747e-17 1.8325957145940461">
+                            <geom name="4-Omni-Directional-Wheel_Single_Body-v1-1_geom" type="mesh" mesh="4-Omni-Directional-Wheel_Single_Body-v1-1" pos="0 0 0" euler="0 0 0" />
+                            <!-- True omni-wheel roller physics added 2026-08-24, replacing the single -->
+                            <!-- collision sphere. 8 small passive rollers ring the rim (radius 0.0508m, -->
+                            <!-- matches the mesh bbox), each a free hinge about its own tangent-to-rim -->
+                            <!-- axis (computed: main wheel axis = local Z here, so roller i at angle -->
+                            <!-- theta has pos=(R cos theta, R sin theta, 0), spin axis=(-sin theta, cos -->
+                            <!-- theta, 0) -- this is what actually lets an omni wheel slide sideways -->
+                            <!-- while still rolling forward when driven, unlike a single rigid sphere. -->
+                            <!-- contype=1/conaffinity=0: collides with the floor (conaffinity includes -->
+                            <!-- bit 1) but not with sibling rollers on the same wheel (all share -->
+                            <!-- conaffinity=0, so no roller-vs-roller pair can ever match). -->
+                            <body name="roller_1_0" pos="0 0 0">
+                                <joint name="roller_1_0_joint" type="hinge" pos="0.050800 0.000000 0" axis="-0.000000 1.000000 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="0.050800 -0.019000 0 0.050800 0.019000 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <body name="roller_1_1" pos="0 0 0">
+                                <joint name="roller_1_1_joint" type="hinge" pos="0.035921 0.035921 0" axis="-0.707107 0.707107 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="0.049356 0.022486 0 0.022486 0.049356 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <body name="roller_1_2" pos="0 0 0">
+                                <joint name="roller_1_2_joint" type="hinge" pos="0.000000 0.050800 0" axis="-1.000000 0.000000 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="0.019000 0.050800 0 -0.019000 0.050800 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <body name="roller_1_3" pos="0 0 0">
+                                <joint name="roller_1_3_joint" type="hinge" pos="-0.035921 0.035921 0" axis="-0.707107 -0.707107 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="-0.022486 0.049356 0 -0.049356 0.022486 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <body name="roller_1_4" pos="0 0 0">
+                                <joint name="roller_1_4_joint" type="hinge" pos="-0.050800 0.000000 0" axis="-0.000000 -1.000000 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="-0.050800 0.019000 0 -0.050800 -0.019000 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <body name="roller_1_5" pos="0 0 0">
+                                <joint name="roller_1_5_joint" type="hinge" pos="-0.035921 -0.035921 0" axis="0.707107 -0.707107 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="-0.049356 -0.022486 0 -0.022486 -0.049356 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <body name="roller_1_6" pos="0 0 0">
+                                <joint name="roller_1_6_joint" type="hinge" pos="-0.000000 -0.050800 0" axis="1.000000 -0.000000 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="-0.019000 -0.050800 0 0.019000 -0.050800 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <body name="roller_1_7" pos="0 0 0">
+                                <joint name="roller_1_7_joint" type="hinge" pos="0.035921 -0.035921 0" axis="0.707107 0.707107 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="0.022486 -0.049356 0 0.049356 -0.022486 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <inertial mass="0.3385713521"pos="-7.105207896524954e-08 -1.1369917948959942e-07 -1.2090586104095832e-08" fullinertia="0.0002734050094 0.000273402712 0.0004699531875 -1.311285506e-09 1.011682589e-10 2.501121407e-11" />
+                        </body>
+                    </body>
+                </body>
+            </body>
+            <body name="drive_motor_mount-v4-1" pos="-0.06763728633687423 0.06284878357844971 0.0020000000000000018" euler="5.415442118703716e-17 -1.3598996028091536e-16 2.617993877991494">
+                <geom name="drive_motor_mount-v4-1_geom" type="mesh" mesh="drive_motor_mount-v4-1" pos="0 0 0" euler="0 0 0" />
+                <inertial mass="0.008971004298"pos="0.0001790018197719455 -0.0006914486154622614 0.0004348187449640748" fullinertia="8.058885664e-07 9.753210616e-07 1.722680455e-06 -3.622046347e-09 -8.675461487e-09 2.719421187e-08" />
+                <body name="ST3215_Servo_Motor-v1" pos="0.00959999999999999 -0.004889999992549434 0.014360000000000013" euler="2.2863854877850107e-16 -1.2117128698533114e-16 -1.5707963267948966">
+                    <geom name="ST3215_Servo_Motor-v1_geom" type="mesh" mesh="ST3215_Servo_Motor-v1" pos="0 0 0" euler="0 0 0" />
+                    <inertial mass="0.01647407405"pos="-0.014664257020729005 -0.00872281665634233 1.2191853053530741e-06" fullinertia="2.575227097e-06 3.478422914e-06 4.553937246e-06 2.987895428e-08 -4.499717319e-10 2.221375363e-10" />
+                    <body name="3_8-Hex-Bore-Plastic-VersaHub-217-5828-v2" pos="-0.02549999999999999 0.011187500000000003 -8.881784197001253e-18" euler="-1.5707963267948966 2.4155320165495564e-32 1.570796326794897">
+                        <joint name="ST3215_Servo_Motor-v1_Revolute-40" type="hinge" armature="0.01" axis="-1.2961506867803505e-16 -2.018922189983563e-07 0.9999996503124184" pos="2.796134304347991e-17 1.2953369686987196e-08 -0.0015874775641056748" />
+                        <geom name="3_8-Hex-Bore-Plastic-VersaHub-217-5828-v2_geom" type="mesh" mesh="3_8-Hex-Bore-Plastic-VersaHub-217-5828-v2" pos="0 0 0" euler="0 0 0" />
+                        <inertial mass="0.02166374027"pos="8.508776583007207e-09 7.358945014555165e-09 0.0023811166424899874" fullinertia="3.07407294e-06 3.074069018e-06 5.727944504e-06 -7.979182368e-13 4.389980079e-13 3.796655297e-13" />
+                        <body name="4-Omni-Directional-Wheel_Single_Body-v1" pos="-2.220446049250313e-18 -7.105427357601001e-17 0.017462499999999947" euler="-3.141592653589793 6.689058043222894e-18 -0.2617993877991494">
+                            <geom name="4-Omni-Directional-Wheel_Single_Body-v1_geom" type="mesh" mesh="4-Omni-Directional-Wheel_Single_Body-v1" pos="0 0 0" euler="0 0 0" />
+                            <!-- True omni-wheel roller physics added 2026-08-24, replacing the single -->
+                            <!-- collision sphere. 8 small passive rollers ring the rim (radius 0.0508m, -->
+                            <!-- matches the mesh bbox), each a free hinge about its own tangent-to-rim -->
+                            <!-- axis (computed: main wheel axis = local Z here, so roller i at angle -->
+                            <!-- theta has pos=(R cos theta, R sin theta, 0), spin axis=(-sin theta, cos -->
+                            <!-- theta, 0) -- this is what actually lets an omni wheel slide sideways -->
+                            <!-- while still rolling forward when driven, unlike a single rigid sphere. -->
+                            <!-- contype=1/conaffinity=0: collides with the floor (conaffinity includes -->
+                            <!-- bit 1) but not with sibling rollers on the same wheel (all share -->
+                            <!-- conaffinity=0, so no roller-vs-roller pair can ever match). -->
+                            <body name="roller_3_0" pos="0 0 0">
+                                <joint name="roller_3_0_joint" type="hinge" pos="0.050800 0.000000 0" axis="-0.000000 1.000000 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="0.050800 -0.019000 0 0.050800 0.019000 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <body name="roller_3_1" pos="0 0 0">
+                                <joint name="roller_3_1_joint" type="hinge" pos="0.035921 0.035921 0" axis="-0.707107 0.707107 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="0.049356 0.022486 0 0.022486 0.049356 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <body name="roller_3_2" pos="0 0 0">
+                                <joint name="roller_3_2_joint" type="hinge" pos="0.000000 0.050800 0" axis="-1.000000 0.000000 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="0.019000 0.050800 0 -0.019000 0.050800 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <body name="roller_3_3" pos="0 0 0">
+                                <joint name="roller_3_3_joint" type="hinge" pos="-0.035921 0.035921 0" axis="-0.707107 -0.707107 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="-0.022486 0.049356 0 -0.049356 0.022486 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <body name="roller_3_4" pos="0 0 0">
+                                <joint name="roller_3_4_joint" type="hinge" pos="-0.050800 0.000000 0" axis="-0.000000 -1.000000 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="-0.050800 0.019000 0 -0.050800 -0.019000 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <body name="roller_3_5" pos="0 0 0">
+                                <joint name="roller_3_5_joint" type="hinge" pos="-0.035921 -0.035921 0" axis="0.707107 -0.707107 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="-0.049356 -0.022486 0 -0.022486 -0.049356 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <body name="roller_3_6" pos="0 0 0">
+                                <joint name="roller_3_6_joint" type="hinge" pos="-0.000000 -0.050800 0" axis="1.000000 -0.000000 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="-0.019000 -0.050800 0 0.019000 -0.050800 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <body name="roller_3_7" pos="0 0 0">
+                                <joint name="roller_3_7_joint" type="hinge" pos="0.035921 -0.035921 0" axis="0.707107 0.707107 0" damping="0.001" frictionloss="0.0005"/>
+                                <geom type="capsule" fromto="0.022486 -0.049356 0 0.049356 -0.022486 0" size="0.012" contype="1" conaffinity="0" group="3" rgba="0.9 0.6 0.1 0.3" friction="1 0.005 0.0001"/>
+                            </body>
+                            <inertial mass="0.3385713521"pos="-7.105207895771595e-08 -1.1369917947234093e-07 -1.2090586101420118e-08" fullinertia="0.0002734050094 0.000273402712 0.0004699531875 -1.311285506e-09 1.011682585e-10 2.501121466e-11" />
+                        </body>
+                    </body>
+                </body>
+            </body>
+            <body name="servo_controller_mount-v1" pos="0.0 0.06 0.0029999999999999983" euler="-0.0 0.0 -0.0">
+                <geom name="servo_controller_mount-v1_geom" type="mesh" mesh="servo_controller_mount-v1" pos="0 0 0" euler="0 0 0" />
+                <inertial mass="0.01543897353"pos="-3.6769132064861433e-14 0.0 -0.0012090515491760903" fullinertia="2.690367885e-06 4.722548195e-06 7.353441275e-06 6.505213035e-23 -1.652025895e-19 4.235164736e-22" />
+            </body>
+            <body name="lipo_battery_mount-v1" pos="-0.05 -0.02 0.0" euler="-0.0 0.0 1.5707963267948968">
+                <geom name="lipo_battery_mount-v1_geom" type="mesh" mesh="lipo_battery_mount-v1" pos="0 0 0" euler="0 0 0" />
+                <inertial mass="0.04133796433"pos="-4.0023770071114873e-16 -0.003034408758946965 0.003481111705280585" fullinertia="2.470502093e-05 1.8697876e-05 4.240965152e-05 1.00540459e-19 -3.208330599e-20 5.658557154e-07" />
+                <body name="Battery---Battery-5.2-Ah-DC5521-Plug-v2" pos="2.220446049250313e-18 0.036499999999999984 0.003000000000000007" euler="-1.5707963267948966 6.123233995736767e-17 -1.5707963267948966">
+                    <geom name="Battery---Battery-5.2-Ah-DC5521-Plug-v2_geom" type="mesh" mesh="Battery---Battery-5.2-Ah-DC5521-Plug-v2" pos="0 0 0" euler="0 0 0" />
+                    <inertial mass="0.3053867497"pos="0.020000000000000018 -8.300646300726007e-05 -0.03492202423172039" fullinertia="0.0002040557019 0.0001649397431 0.000118994553 3.252606517e-19 1.084202172e-19 7.838446787e-07" />
+                </body>
+            </body>
+            <body name="94868A713_NO-THREADS_Female-Threaded-Hex-Standoff" pos="0.0 1.3010426069826053e-18 0.025" euler="-0.0 0.0 -0.0">
+                <geom name="94868A713_NO-THREADS_Female-Threaded-Hex-Standoff_geom" type="mesh" mesh="94868A713_NO-THREADS_Female-Threaded-Hex-Standoff" pos="0 0 0" euler="0 0 0" />
+                <inertial mass="0.001537517716"pos="2.1864399078485972e-14 -1.2010287423717232e-09 -6.6970201384464195e-09" fullinertia="2.741299163e-07 2.741299137e-07 4.593491233e-09 7.552269097e-21 6.743531952e-19 -2.28739003e-14" />
+            </body>
+            <body name="Camera-Mount-v6" pos="-4.551914400963142e-17 0.1 0.0" euler="-0.0 0.0 1.5707963267948966">
+                <geom name="Camera-Mount-v6_geom" type="mesh" mesh="Camera-Mount-v6" pos="0 0 0" euler="0 0 0" />
+                <inertial mass="0.02286773575"pos="0.0030289224720198397 0.00011242904514014542 0.02064739422580405" fullinertia="8.731164318e-06 4.489734126e-06 4.615417889e-06 -7.133893657e-09 3.707933139e-07 2.778826796e-08" />
+                <body name="Camera-Model-v3" pos="0.005843306737767851 -6.514592966970533e-17 0.02401122309705938" euler="-9.937525710640365e-31 1.3962634015954634 1.5707963267948966">
+                    <geom name="Camera-Model-v3_geom" type="mesh" mesh="Camera-Model-v3" pos="0 0 0" euler="0 0 0" />
+                    <inertial mass="0.009980014579"pos="0.00011860470791938802 0.00023881874959842783 0.004326318838629241" fullinertia="1.304837257e-06 1.326393372e-06 1.918570349e-06 1.641027979e-08 3.345447796e-09 6.742841553e-09" />
+                    <camera name="front_camera" pos="0 0 0" euler="0 0 0" fovy="60"/>
+                </body>
+            </body>
+            <body name="94868A713_NO-THREADS_Female-Threaded-Hex-Standoff-1" pos="-0.09660254037844385 0.03267949192431126 0.025" euler="8.164311994315686e-17 0.0 -0.0">
+                <geom name="94868A713_NO-THREADS_Female-Threaded-Hex-Standoff-1_geom" type="mesh" mesh="94868A713_NO-THREADS_Female-Threaded-Hex-Standoff-1" pos="0 0 0" euler="0 0 0" />
+                <inertial mass="0.001537517716"pos="2.1866952693017084e-14 -1.2010287431252216e-09 -6.6970201384464195e-09" fullinertia="2.741299163e-07 2.741299137e-07 4.593491233e-09 8.470329473e-21 6.746617425e-19 -2.287390051e-14" />
+            </body>
+            <body name="94868A713_NO-THREADS_Female-Threaded-Hex-Standoff-2" pos="0.02 -0.1 0.025" euler="8.164311994315686e-17 0.0 -0.0">
+                <geom name="94868A713_NO-THREADS_Female-Threaded-Hex-Standoff-2_geom" type="mesh" mesh="94868A713_NO-THREADS_Female-Threaded-Hex-Standoff-2" pos="0 0 0" euler="0 0 0" />
+                <inertial mass="0.001537517716"pos="2.1862511800918584e-14 -1.2010287342434374e-09 -6.6970201384464195e-09" fullinertia="2.741299163e-07 2.741299137e-07 4.593491233e-09 8.046812999e-21 6.74238226e-19 -2.28739003e-14" />
+            </body>
+            <body name="94868A713_NO-THREADS_Female-Threaded-Hex-Standoff-3" pos="0.0766025403784439 0.06732050807568875 0.025" euler="8.164311994315686e-17 0.0 -0.0">
+                <geom name="94868A713_NO-THREADS_Female-Threaded-Hex-Standoff-3_geom" type="mesh" mesh="94868A713_NO-THREADS_Female-Threaded-Hex-Standoff-3" pos="0 0 0" euler="0 0 0" />
+                <inertial mass="0.001537517716"pos="2.1866952693017084e-14 -1.2010287342434374e-09 -6.6970201384464195e-09" fullinertia="2.741299163e-07 2.741299137e-07 4.593491233e-09 6.776263578e-21 6.74238226e-19 -2.287389988e-14" />
+            </body>
+        <!-- Reparented under base_plate_layer1-v5-1 2026-08-24 (was a separate top-level body,
+             sibling of base_plate_layer1-v5-1 under worldbody -- before today both were fully
+             static with no joints, so they just happened to visually coincide with no real
+             mechanical connection between them). Adding a <freejoint> to base_plate_layer1-v5-1
+             alone (for the new floor-driving setup) broke that: only the base plate could move,
+             the arm stayed frozen in world space, driving the base out from under it. A weld
+             equality constraint was tried first and reverted -- it destabilized the wheel
+             contact dynamics that were stable without it (see LeKiwi-sim git history). True
+             nesting has zero extra constraint-solver cost, which is why this was worth the
+             manual XML restructuring risk instead. pos re-based from world-relative Z (0.057,
+             this body's original standalone position) to parent-relative (0.02205 = 0.057 -
+             0.03495, the new parent's own world Z) -- X/Y were both ~0 already, needed no
+             adjustment. Neither body has any rotation (euler all zero), so this was a pure
+             Z-translation fixup, no rotation math needed. -->
+        <body name="base_plate_layer2-v1" pos="0.0 -6.430841866638185e-19 0.02205" euler="-0.0 0.0 -0.0">
+            <geom name="base_plate_layer2-v1_geom" type="mesh" mesh="base_plate_layer2-v1" pos="0 0 0" euler="0 0 0" />
+            <inertial mass="0.4867156087"pos="-4.730687660675253e-15 -2.7155537377808555e-05 -0.0034999999999999966" fullinertia="0.001409277472 0.001407110239 0.002812412867 3.361833263e-17 4.462208381e-21 0" />
+            <body name="Bottom-V2-v3" pos="-2.980230284777008e-11 -0.06400000000000002 1.4210854715202004e-16" euler="-2.2293090993986824e-33 9.57182296485495e-19 -3.141592653589793">
+                <geom name="Bottom-V2-v3_geom" type="mesh" mesh="Bottom-V2-v3" pos="0 0 0" euler="0 0 0" />
+                <inertial mass="0.03647215643"pos="-0.00162379917481353 0.0017514442972537737 0.0028600223736592917" fullinertia="1.465303092e-05 3.162147622e-05 4.552420997e-05 3.761049423e-07 6.476927711e-07 -1.927067868e-07" />
+                <body name="Top-V2-v2" pos="-2.2605506554644607e-07 0.0 0.02899957050948762" euler="-3.141592653589793 -9.571822964854947e-19 -5.551115123126053e-17">
+                    <geom name="Top-V2-v2_geom" type="mesh" mesh="Top-V2-v2" pos="0 0 0" euler="0 0 0" />
+                    <inertial mass="0.03141476049"pos="-0.0036436981408919968 -0.0003259633563240798 0.004946871759115404" fullinertia="1.474559533e-05 3.334696726e-05 4.646593774e-05 4.042670926e-08 6.987442511e-07 -1.268254631e-07" />
+                </body>
+            </body>
+
+            <!-- so 100 arm -->
+            <body name="Base_08q-v1" childclass="so_arm100" pos="2.6918962747757292e-09 0.02194800925240681 -0.0024000000000000553" euler="-1.5707963267948968 -1.2246467991473537e-16 3.141592653589793">
+                <geom name="Base_08q-v1_geom" type="mesh" mesh="Base_08q-v1" pos="0 0 0" euler="0 0 0" />
+                <inertial mass="0.320725997"pos="-2.9500744205753635e-06 0.02426552372353218 0.01830293573111294" fullinertia="0.0003399866422 0.0004438546741 0.0003892731381 3.699907242e-08 6.918728006e-09 6.219233945e-05" />
+                <body name="WaveShare_Mounting_Plate_01d-v1" pos="-5.000000000000338e-05 0.06269999999999999 -0.0248" euler="-4.930380657631326e-32 0.0 -3.141592653589793" >
+                    <geom name="WaveShare_Mounting_Plate_01d-v1_geom" type="mesh" mesh="WaveShare_Mounting_Plate_01d-v1" pos="0 0 0" euler="0 0 0" />
+                    <inertial mass="0.017853305"pos="-1.1713184501298617e-17 6.824776544753469e-06 0.0024453974036892407" fullinertia="2.31554579e-06 3.328192589e-06 5.541941325e-06 -6.983093735e-21 -6.857963774e-22 5.426936525e-11" />
+                </body>
+                <body name="STS3215_03a-v1-4" pos="5.372700232401755e-17 0.04609999999999996 0.03269999999999999" euler="-1.5707963267948941 2.5338657514267996e-15 -1.5707963267948966">
+                    <geom name="STS3215_03a-v1-4_geom" type="mesh" mesh="STS3215_03a-v1-4" pos="0 0 0" euler="0 0 0" rgba="1 0 0 1"/>
+                    <inertial mass="0.0710758458"pos="-0.0003009724367895661 6.754821022635054e-12 0.00012706492472183508" fullinertia="9.931319691e-06 1.837206942e-05 1.538420484e-05 1.003506242e-14 -1.392232092e-07 7.372363566e-15" />
+                    <body name="Rotation_Pitch_08i-v1" pos="0.0005000000000000426 -1.4695730467286493e-18 -0.029700000000000025" euler="-1.5707963267948966 -1.22464679914735e-16 3.1415926535897905">
+                        <!-- base rotation motor -->
+                        <joint name="Rotation" type="hinge" class="Rotation" pos="-0.011999990747593229 0.04840000000000009 2.691896167364629e-09" />
+                        <geom name="Rotation_Pitch_08i-v1_geom" type="mesh" mesh="Rotation_Pitch_08i-v1" pos="0 0 0" euler="0 0 0" rgba="0 1 0 1"/>
+                        <inertial mass="0.134636733"pos="-0.043555866426338956 0.03885955035006696 -0.00027156956598191" fullinertia="8.513079228e-05 3.854030698e-05 9.374732312e-05 9.001745831e-06 1.593826498e-07 8.720673313e-07" />
+                        <body name="SO_ARM100_08k_Asym_Mirror_Clip-v1" pos="-0.07980000000000002 0.10884990733660738 0.0002000000000000075" euler="3.944304526105059e-31 -1.8260247115545342e-16 1.5707963267948968">
+                            <geom name="SO_ARM100_08k_Asym_Mirror_Clip-v1_geom" type="mesh" mesh="SO_ARM100_08k_Asym_Mirror_Clip-v1" pos="0 0 0" euler="0 0 0" />
+                            <inertial mass="0.02713268439"pos="-0.03990811717452752 -0.03644423122824269 4.979323536332773e-05" fullinertia="1.456081242e-05 1.14799558e-05 6.704852218e-06 -1.32440346e-08 -4.795243378e-08 -4.370803593e-08" />
+                        </body>
+                        <body name="STS3215_03a-v1-3" pos="-0.0426 0.08809999999999997 0.0003999999999999939" euler="-3.141592653589793 2.9959086559724013e-31 -1.5707963267948966">
+                            <geom name="STS3215_03a-v1-3_geom" type="mesh" mesh="STS3215_03a-v1-3" pos="0 0 0" euler="0 0 0" />
+                            <inertial mass="0.0710758458"pos="-0.00030097243678955726 6.754827926591781e-12 0.00012706492472183857" fullinertia="9.931319691e-06 1.837206942e-05 1.538420484e-05 1.003472821e-14 -1.392232092e-07 7.372352585e-15" />
+                            <body name="SO_ARM100_08k_116_Square-v1" pos="-0.005126866945393385 0.06379145217162034 -0.0009999999999999616" euler="1.6256767954918163e-31 0.0 -1.4835298641951802">
+                                <!-- Pitch motor (second motor from the bottom) -->
+                                <joint name="Pitch" class="Pitch" type="hinge" pos="0.06508497990068259 0.012000000806400669 0.019699997308103956" />
+                                <geom name="SO_ARM100_08k_116_Square-v1_geom" type="mesh" mesh="SO_ARM100_08k_116_Square-v1" pos="0 0 0" euler="0 0 0" />
+                                <inertial mass="0.2476562282"pos="0.007070404444036893 0.011634572893860542 4.7591197083505164e-07" fullinertia="0.0001193875161 0.0004086353097 0.0003126569213 -4.157917303e-06 2.039001439e-06 1.628313901e-07" />
+                                <body name="STS3215_03a-v1-2" pos="-0.04748498911788117 0.027500000000000035 -0.0005000000000000074" euler="-1.1832913578315177e-30 -9.860761315262648e-32 1.5707963267948966">
+                                    <geom name="STS3215_03a-v1-2_geom" type="mesh" mesh="STS3215_03a-v1-2" pos="0 0 0" euler="0 0 0"/>
+                                    <inertial mass="0.0710758458"pos="-0.0003009724367895828 6.754823107379005e-12 0.00012706492472183836" fullinertia="9.931319691e-06 1.837206942e-05 1.538420484e-05 1.003506095e-14 -1.392232092e-07 7.372363914e-15" />
+                                    <body name="SO_ARM100_08k_Mirror-v1" pos="-0.013726188497897099 -0.06739211762839432 -0.0009999999999999833" euler="4.930380657631324e-32 0.0 1.6580627893946132">
+                                        <!-- Elbow motor (third from the bottom) -->
+                                        <joint name="Elbow" class="Elbow" type="hinge" pos="0.06484999736968537 -0.03199967927926841 0.01969999730810396" />
+                                        <geom name="SO_ARM100_08k_Mirror-v1_geom" type="mesh" mesh="SO_ARM100_08k_Mirror-v1" pos="0 0 0" euler="0 0 0" />
+                                        <!-- Floor-collision proxy added 2026-08-24 (elbow-area link) -- contype=2 matches
+                                             only the floor's bit-1 conaffinity (see the floor geom comment), so this collides
+                                             with the floor but not with other arm links or the wheels/block. Sized from the
+                                             mesh's own vertex bbox (extent ~0.037x0.067x0.137m). -->
+                                        <geom type="sphere" size="0.03" pos="0 0 0" contype="2" conaffinity="0" group="3" rgba="0.9 0.2 0.2 0.15"/>
+                                        <inertial mass="0.2193111875"pos="0.0027296574022326776 -0.03213929084317096 0.004485121191960146" fullinertia="9.109223012e-05 0.0003108577944 0.0002481988351 -2.201368938e-06 -2.899637285e-05 -2.513291323e-07" />
+                                        <body name="STS3215_03a-v1-1" pos="-0.0585499073366074 -0.037200000000000046 -0.0004999999999999976" euler="9.63735264431557e-16 -1.9721522630525295e-31 3.141592653589793">
+                                            <geom name="STS3215_03a-v1-1_geom" type="mesh" mesh="STS3215_03a-v1-1" pos="0 0 0" euler="0 0 0" rgba="1 0 0 1"/>
+                                            <inertial mass="0.0710758458"pos="-0.00030097243678956664 6.754837025824394e-12 0.00012706492472183838" fullinertia="9.931319691e-06 1.837206942e-05 1.538420484e-05 1.003501617e-14 -1.392232092e-07 7.372355158e-15" />
+                                            <body name="Wrist_Roll_Pitch_08i-v1" pos="0.019746933262870473 -0.02704592313609403 -0.0014000000000000473" euler="-1.5707963267948966 -0.2617993877991496 -1.5707963267948968">
+                                                <joint name="Wrist_Pitch" type="hinge" class="Wrist_Pitch" pos="0.02009999730810412 -2.6656564912179437e-07 0.028000028350443365" />
+                                                <geom name="Wrist_Roll_Pitch_08i-v1_geom" type="mesh" mesh="Wrist_Roll_Pitch_08i-v1" pos="0 0 0" euler="0 0 0" />
+                                                <inertial mass="0.05980420695"pos="0.0032902187279264025 -5.110432815289402e-05 0.0016200608399941578" fullinertia="2.882304654e-05 4.993855932e-05 3.157185084e-05 -1.04284789e-08 1.678986637e-06 8.05962757e-08" />
+                                                <body name="STS3215_03a_Wrist_Roll-v1" pos="0.012500000000000016 -3.552713678800501e-17 -0.01440000000000044" euler="-3.141592653589793 -7.888609052210116e-31 -3.141592653589793">
+                                                    <geom name="STS3215_03a_Wrist_Roll-v1_geom" type="mesh" mesh="STS3215_03a_Wrist_Roll-v1" pos="0 0 0" euler="0 0 0" rgba="1 0 0 1"/>
+                                                    <inertial mass="0.06997856308"pos="-0.0005016951327806294 6.860730516686231e-12 0.00039013382201128285" fullinertia="9.587129613e-06 1.784525383e-05 1.514139557e-05 9.938709923e-15 -3.785737996e-07 7.498548901e-15" />
+                                                    <body name="Wrist_Roll_08c-v1" pos="0.0125 0.0 0.018700000000000046" euler="-0.0 0.0 3.141592653589793">
+                                                        <joint name="Wrist_Roll" type="hinge" class="Wrist_Roll" pos="0 0 0" />
+                                                        <geom name="Wrist_Roll_08c-v1_geom" type="mesh" mesh="Wrist_Roll_08c-v1" pos="0 0 0" euler="0 0 0" />
+                                                        <!-- Floor-collision proxy, see the matching comment on the elbow-area link above. -->
+                                                        <geom type="sphere" size="0.035" pos="0 0 0" contype="2" conaffinity="0" group="3" rgba="0.9 0.2 0.2 0.15"/>
+                                                        <inertial mass="0.1117450573"pos="-0.013763226944642652 -0.0005928638236687243 0.02930577613078056" fullinertia="7.524123726e-05 8.325768757e-05 4.148366187e-05 1.030272246e-06 1.392839424e-05 -2.777666058e-07" />
+                                                        <body name="STS3215_03a-v1" pos="0.007299999999999977 9.999999999994457e-05 0.02312500000000009" euler="1.5707963267948966 3.9443045261050573e-31 3.9443045261050625e-31">
+                                                            <geom name="STS3215_03a-v1_geom" type="mesh" mesh="STS3215_03a-v1" pos="0 0 0" euler="0 0 0" rgba="1 0 0 1"/>
+                                                            <inertial mass="0.0710758458"pos="-0.000300972436789567 6.754829985286537e-12 0.00012706492472183519" fullinertia="9.931319691e-06 1.837206942e-05 1.538420484e-05 1.003506453e-14 -1.392232092e-07 7.372304569e-15" />
+                                                            <!-- Body swapped 2026-08-21: this model's own hand-authored Jaw
+                                                                 mesh/joint never worked correctly (see the range comment on
+                                                                 class="Jaw" above). Outer pos/euler kept unchanged (that's the
+                                                                 mount point into this model's own wrist chain); joint pos and
+                                                                 geom pos/quat below are copied verbatim from the official
+                                                                 SO-ARM100 "moving_jaw_so101_v1" body so the mesh hinges the same
+                                                                 way it does in the known-working official model. Axis convention
+                                                                 (this parent frame vs. SO-101's own "gripper" body frame) is
+                                                                 NOT verified -- confirm open/close direction is correct on first
+                                                                 test and flip ARM_SIGN-style if backwards, same as other joints. -->
+                                                            <!-- pos z shifted 2026-08-21 from -0.0017 to 0.0187 (+0.0204m along the
+                                                                 hinge axis) to compensate for zeroing out the joint's own local
+                                                                 offset (see joint pos below) when the mesh was swapped -- keeps the
+                                                                 physical pivot at the same real-world point the arm was built
+                                                                 around, computed numerically against the pre-swap model rather
+                                                                 than by hand (see scratchpad calc, 2026-08-21). -->
+                                                            <body name="Moving_Jaw_08d-v1" pos="0.0125 1.804344e-07 0.0187003556" euler="-3.141592653589793 1.97215226305253e-31 -0.0">
+                                                                <joint name="Jaw" type="hinge" class="Jaw" />
+                                                                <geom name="Moving_Jaw_08d-v1_geom" type="mesh" mesh="moving_jaw_so101_v1" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" />
+                                                                <!-- Floor-collision proxy, see the matching comment on the elbow-area link above.
+                                                                     Most important one of the three -- the gripper is what will actually reach
+                                                                     down toward the floor/block during manipulation. -->
+                                                                <geom type="sphere" size="0.025" pos="0 0 0.02" contype="2" conaffinity="0" group="3" rgba="0.9 0.2 0.2 0.15"/>
+                                                                <inertial mass="0.03967021036"pos="-0.0016198160357624469 -0.03039637292829377 0.00038432016030383147" fullinertia="2.168301421e-05 5.925975197e-06 1.759374023e-05 -1.0474686e-06 -2.063255689e-08 -3.776428465e-07" />
+                                                            </body>
+                                                        </body>
+                                                    </body>
+                                                </body>
+                                            </body>
+                                        </body>
+                                    </body>
+                                </body>
+                            </body>
+                        </body>
+                    </body>
+                </body>
+                <body name="Passive_Horn_01-v1" pos="2.1533155118068577e-18 0.01599999999999997 0.04520000000000005" euler="-1.5707963267948966 -1.6995388418086145e-33 3.141592653589793">
+                    <geom name="Passive_Horn_01-v1_geom" type="mesh" mesh="Passive_Horn_01-v1" pos="0 0 0" euler="0 0 0" />
+                    <inertial mass="0.00113627872"pos="-1.7881248309573627e-13 -1.4904879645571163e-20 0.0010740097666847425" fullinertia="3.129537649e-08 3.129537598e-08 6.161021312e-08 2.178813625e-23 3.209471096e-20 -4.207028772e-25" />
+                </body>
+            </body>
+        </body>
+        </body>
+        <body name="drive_motor_mount-v4" pos="-0.020610000007450578 -0.09 0.0020000000000000018" euler="-0.0 0.0 -1.5707963267948966">
+            <geom name="drive_motor_mount-v4_geom" type="mesh" mesh="drive_motor_mount-v4" pos="0 0 0" euler="0 0 0" />
+            <inertial mass="0.008971004298"pos="0.00017900181977195112 -0.0006914486154622601 0.0004348187449640745" fullinertia="8.058885664e-07 9.753210616e-07 1.722680455e-06 -3.622046347e-09 -8.675461487e-09 2.719421187e-08" />
+        </body>
+    </worldbody>
+
+    <!-- Individual <contact><exclude> pairs (wheel hubs, Rotation_Pitch vs. several
+         neighbors, etc.) were tried here first but kept needing new entries as different
+         joint-angle combinations surfaced new overlaps -- superseded 2026-08-20 by disabling
+         self-collision globally at the root default (see <default> above). -->
+</mujoco>

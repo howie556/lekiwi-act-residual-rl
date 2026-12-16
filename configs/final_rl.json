@@ -1,0 +1,35 @@
+{
+  "args": {
+    "seed": 161216,
+    "device": "cpu",
+    "learning_rate": 0.002,
+    "n_steps": 128,
+    "batch_size": 128,
+    "n_epochs": 6,
+    "gamma": 0.0,
+    "ent_coef": 0.0001,
+    "policy_kwargs": {
+      "net_arch": [
+        32,
+        32
+      ],
+      "log_std_init": -0.6
+    }
+  },
+  "bound_mm": 20,
+  "envs": 4,
+  "train": "one-step surrogate, uniform error +-22mm. IK gain 0.68..1.06 plus noise. No task labels or expert actions.",
+  "matrix": [
+    [
+      0.0068,
+      -0.0003
+    ],
+    [
+      -0.003,
+      -0.0094
+    ]
+  ],
+  "time": "2026-12-16T11:56:21.811329+08:00",
+  "sha": "dc6a370c7b8964ae1f749f76db722087096d4da4f774b5d4b1a1c1ab88b72df8",
+  "steps": 32768
+}

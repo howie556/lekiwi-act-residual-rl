@@ -1,0 +1,68 @@
+camera_name: team8_front_camera
+image_width: 640
+image_height: 480
+camera_matrix:
+  rows: 3
+  cols: 3
+  data:
+  - 324.61426450008554
+  - 0.0
+  - 337.2628800816288
+  - 0.0
+  - 323.2917837919526
+  - 246.69256919886703
+  - 0.0
+  - 0.0
+  - 1.0
+distortion_model: plumb_bob
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data:
+  - 0.036199197633843536
+  - -0.08640467532057138
+  - 0.0016890592397982552
+  - -0.0014701850247254844
+  - 0.02539450399802834
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+projection_matrix:
+  rows: 3
+  cols: 4
+  data:
+  - 324.61426450008554
+  - 0.0
+  - 337.2628800816288
+  - 0.0
+  - 0.0
+  - 323.2917837919526
+  - 246.69256919886703
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  - 0.0
+calibration:
+  rms_reprojection_error_px: 0.12169368573341799
+  pictures_used: 40
+  board_inner_corners:
+  - 10
+  - 7
+  square_size_m: 0.025
+  source_images: /home/team8/robotics_ws/assignment4/calibration_20261107_165907
+  square_size_note: 'New checkerboard: user measured 25 mm per square.'
+  validation_file: /home/team8/robotics_ws/assignment4/results/calibration_validation_latest.json
+  board_squares:
+  - 11
+  - 8

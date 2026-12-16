@@ -1,0 +1,4 @@
+LeKiwi course simulator/model: GPL-3.0; source and license are included under assignment4_course/.
+SO-101 manufacturer model: Apache-2.0; source/assets/license included under box_policy/vendor/SO-ARM100/.
+LeRobot library: Apache-2.0, installed version 0.6.2, source revision ae2b57f12223c8c5184fcd814eb63cd9ce7de203 (https://github.com/huggingface/lerobot).
+Other dependencies retain their respective licenses. requirements.txt lists the tested installed versions.

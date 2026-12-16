@@ -1,0 +1,49 @@
+{
+  "dictionary": "DICT_4X4_50",
+  "marker_ids": [
+    1,
+    2,
+    3
+  ],
+  "target_id": 1,
+  "marker_size_m": 0.06,
+  "box_size_m": 0.1,
+  "camera_intrinsics": "assignment4/config/camera_intrinsics.yaml",
+  "camera_mount": "assignment4/config/real_camera_mount.json",
+  "control_dt": 0.1,
+  "stand_off_m": 0.3,
+  "hold_seconds": 1.0,
+  "max_steps": 250,
+  "base_limits": [
+    0.12,
+    0.12,
+    25.0
+  ],
+  "arm_pose_deg_percent": [
+    0,
+    -70,
+    80,
+    40,
+    0,
+    0
+  ],
+  "notes": "Marker IDs/dictionary reuse Assignment 4. 60 mm printed markers and 100 mm boxes are configurable assumptions, not measured hardware dimensions.",
+  "require_all_visible_at_start": true,
+  "layout": "shuffled",
+  "fixed_box_positions_m": {
+    "1": [
+      0.9,
+      0.34
+    ],
+    "2": [
+      1.1,
+      0.0
+    ],
+    "3": [
+      0.9,
+      -0.34
+    ]
+  },
+  "start_heading_deg": 0,
+  "fixed_target_id": 1
+}

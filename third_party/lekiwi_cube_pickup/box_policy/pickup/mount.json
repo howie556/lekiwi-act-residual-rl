@@ -1,0 +1,9 @@
+{
+  "arm_mount_base_frame_m": [0.10793516, 0.0, 0.022],
+  "source": "User assumption: SO-101 arm assembly mounted at front edge of LeKiwi base. X uses CAD front edge of base plates; Z uses nominal upper plate height above bottom plate.",
+  "physical_measurement_verified": false,
+  "arm_zero_offsets_deg": [0, 0, 0, 0, 0],
+  "zero_offsets_verified": false,
+  "gripper_hinge_endpoints_deg": [-10, 100],
+  "gripper_mapping_verified": false
+}

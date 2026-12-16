@@ -1,0 +1,22 @@
+{
+ "base_ckpt": "D:\\RL-Practice\\lekiwi_rl_research\\runs\\stage08-act\\act_auxL_r1\\checkpoints\\004000",
+ "stats": "D:\\RL-Practice\\lekiwi_rl_research\\runs\\stage08-act\\act_auxL_r1\\joint_train_stats.json",
+ "sim_raw": "D:\\RL-Practice\\so101_real_datasets\\stacking_sim_stage08_v8\\raw",
+ "output_dir": "D:\\RL-Practice\\lekiwi_rl_research\\runs\\stage08-act\\act_gc_r1",
+ "steps": 4000,
+ "batch_size": 8,
+ "lr": 2e-05,
+ "sim_frac": 0.45,
+ "seed": 0,
+ "prepare_only": false,
+ "aux_noise": 0.008,
+ "left_only": false,
+ "relative_goal": true,
+ "real_train_eps": 41,
+ "raw_real_eps": 30,
+ "sim_eps": 198,
+ "raw_real_roots": [
+  "D:\\RL-Practice\\so101_real_datasets\\real_calib_20261215\\T4_release_retreat\\raw",
+  "D:\\RL-Practice\\so101_real_datasets\\stacking_20261215_inc20\\raw"
+ ]
+}

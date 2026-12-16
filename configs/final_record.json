@@ -1,0 +1,14 @@
+{
+  "time": "2026-12-16T11:57:19.468698+08:00",
+  "act": "act_gc_r1",
+  "rl": "wrist_bandit",
+  "hypothesis": "Add a single conservative grasp correction to event16. Use calibrated axis conversion, identical PPO weights, no expert commands.",
+  "sha": {
+    "act.json": "30682fce57557dd9359f4c745bcdae362925f8920c1d864329df6f382ad07114",
+    "best.json": "dc0d0a16a3c742b82eee203b615b632b1d456fe23b6a9da0c460b559eebe7c46",
+    "eval_dev.jsonl": "5dd8ab8402112b001b9e10cf1dd7865c05b96c288ee611f2262483325ad558ed",
+    "probe.py": "dc6a370c7b8964ae1f749f76db722087096d4da4f774b5d4b1a1c1ab88b72df8",
+    "rl.json": "0c0e1430928a6eb6fb4080620f45153b2dcfbb50edadd7d5ad56786011cde844",
+    "versions.json": "e8f353548057eb10fee92ede83eee3604b2c8ab3914371242c4f058c733d5692"
+  }
+}

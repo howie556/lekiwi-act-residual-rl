@@ -1,0 +1,11 @@
+{
+  "translation_m": [
+    0.1058433,
+    0,
+    0.0240112
+  ],
+  "pitch_up_deg": 10.921,
+  "translation_source": "robot model, retained",
+  "pitch_source": "visual estimate from 116 detections of mapped tag 1; roll median 0.503 deg; pitch std 0.146 deg",
+  "physical_measurement_verified": false
+}
