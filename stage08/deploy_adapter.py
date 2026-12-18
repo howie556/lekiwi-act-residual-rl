@@ -35,6 +35,12 @@ class RealPolicy:
         self.pol = ACTGraspAssist(act_dir, step, device=device)
         self.sha256 = self.pol.model_sha256
         self._load_residual()
+        # 2026-12-18: shadow-only port of the final sim residual C (STAGE08_C_SHADOW=<C.zip>): logged, never applied
+        cpath = os.environ.get('STAGE08_C_SHADOW')
+        self.cs = None
+        if cpath:
+            from stage08.c_shadow import CShadow
+            self.cs = CShadow(cpath)
 
     def reset(self, source_est_t0, target_est_t0):
         self.src = np.asarray(source_est_t0, np.float32); self.tgt = np.asarray(target_est_t0, np.float32)
@@ -44,6 +50,8 @@ class RealPolicy:
             raise ValueError('source farther than 355 mm from the base: move the cube closer (place it at 320-340 mm; trials 5/6 at 351/354 mm worked, trial 7 at 357 mm shifted the base)')
         self.pol.reset(np.random.default_rng(0)); self.prev_q = None; self.t = 0
         self.prev_delta, self.slip, self.was_held, self.res_log = np.zeros(6), False, False, None
+        if self.cs is not None:
+            self.cs.reset()
 
     def step(self, front_rgb, wrist_rgb, q_meas, max_steps=900):
         q = np.asarray(q_meas, np.float32)
@@ -54,7 +62,13 @@ class RealPolicy:
         a = np.clip(np.asarray(a, float), self.kin.limits[:, 0], self.kin.limits[:, 1])
         if self.res is not None:
             a = self._residual(obs, a)
+        if self.cs is not None:   # observe only: `a` is not touched
+            self.cs.update(self.pol.mode, int(self.pol.phase), q, obs['ee_fk'], wrist_rgb, self.kin)
         return a
+
+    @property
+    def c_shadow_log(self):
+        return None if self.cs is None else self.cs.log
 
     # ---------------- Selective Residual RL (optional: STAGE08_RESIDUAL=<path to SB3 PPO zip>) ----------------
     # Mirrors ResidualStackEnv (obs v2 + wrist sensor, cart mode, phase bounds, gate phases). The wrist sensor is the REAL

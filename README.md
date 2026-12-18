@@ -24,11 +24,14 @@ hover window before grasp and place.
 C vs B, paired: 40 wins, 8 losses, 102 ties (exact McNemar p = 3.3e-6). Per-episode records are in
 `results/test_episodes.jsonl`. The test scenes were sealed before evaluation and never used for tuning.
 
-**Real robot: 16 logged autonomous trials, ACT + IK skills, no RL residual**
+**Real robot (counts, not success rates)**
 
-Two trials ended with the cube stacked (one after an automatic regrasp; one with about 30° yaw error).
-In both, the final retreat stalled. **The residual RL policy has been validated in simulation only.**
-Its single real test ended early with a serial write timeout.
+- Dec 16, 16 logged development trials with ACT + IK skills: 2 stacks (trials 14 and 15, one after an automatic regrasp).
+- Dec 18, 8 logged validation runs: 4 stacks.
+  - One stack ran with a residual PPO policy in the control loop: the IK-target residual `weights/planW_cart/best.zip`.
+  - The residual was active only during carry and placement. It shifted the place target by +1.6 mm on average in y (max 2.6 mm) and by up to 1.7° in roll.
+  - One stack followed a vision-verified base approach (`mobile/real_mobile_demo.py`).
+- The 60.7% residual-C result above is from simulation. On the real robot, C runs only in shadow mode (`STAGE08_C_SHADOW`), which logs its output and never applies it.
 
 ## Repository layout
 
@@ -42,7 +45,8 @@ Its single real test ended early with a serial write timeout.
 | `calibration/` | Motor calibration files of the robot used (needed to map encoder units to joint angles) |
 | `configs/` | ACT training config, final test spec, residual training record, package versions |
 | `data_splits/` | Frozen train/val/test split of the real episodes and an audit of every recorded episode |
-| `weights/` | Released residual PPO policy (`residual_ppo_C.zip`, 57 KB) and checksums |
+| `weights/` | Released residual PPO policies: C (`residual_ppo_C.zip`, simulation test) and the IK-target residual used on the real robot (`planW_cart/`), with checksums |
+| `mobile/` | Real-robot helpers: guarded arm return-to-start (`arm_go_start.py`), read-only pose check, vision-verified base approach (`real_mobile_demo.py`), base probes |
 | `results/` | Per-episode test records and summary CSVs |
 | `third_party/` | LeKiwi course simulator model (GPL-3.0) and SO-101 model (Apache-2.0); see `NOTICE.md` |
 | `lekiwi_ws.py` | All machine-specific paths resolve through this module |
@@ -152,6 +156,10 @@ minutes) and checked in full MuJoCo afterwards. The released policy is the step-
 - Pre-flight checks: `capture/win_preflight.py`, `capture/win_identify_arms.py`
 - Calibration routines: `capture/win_calib_t1_extrinsic.py` (front-camera extrinsics), `capture/win_calib_t3_servo.py` (servo response)
 - Deployment: `capture/win_deploy_policy.py <session_dir> --mode act_gc_skills --act-index <ckpt> [--allow-motor-write]`
+  - In-loop residual: set `STAGE08_RESIDUAL=weights/planW_cart/best.zip`. This runs on the real robot only with a person on site.
+  - Shadow-only port of C: set `STAGE08_C_SHADOW=weights/residual_ppo_C.zip`.
+- Start pose: `mobile/arm_go_start.py` ramps the arm to the trained start pose at ≤ 15°/s before each run, and asks for a typed confirmation first. Grasps are sensitive to the start pose.
+- Mobile two-cube stacking (simulation): `python -m stage08.mobile_stack`; summary with `python -m stage08.phase4_summary <run_dir>`.
 
 Serial ports, camera indices and calibration files are machine-specific; pass them on the command line.
 
@@ -165,8 +173,8 @@ included yet. A curated subset is planned for Hugging Face.
 
 ## Limitations
 
-- The residual policy improves the simulated success rate; there is no real-robot evidence for it yet.
-- Real success is 2 of 16 trials, both without the residual, and with a stalled retreat.
+- Residual C improves the simulated success rate. On the real robot it has run only in shadow mode. The in-loop real residual is the IK-target variant, with one real stack so far.
+- Real results are small counts (2 of 16 development trials, 4 of 8 validation runs), not success rates.
 - The scripted expert (70.7%) is still above the learned stack (60.7%) in simulation.
 - Evaluation is CPU-bound; the full test takes many hours.
 

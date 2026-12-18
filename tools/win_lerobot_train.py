@@ -1,8 +1,8 @@
 """Windows-safe lerobot_train wrapper replacing os.symlink with NTFS junction/copy for checkpoints/last."""
+from __future__ import annotations
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1]))
 from lekiwi_ws import REPO, WS, setup_sys_path  # noqa: E402
 
-from __future__ import annotations
 
 import os
 import shutil

@@ -1,8 +1,8 @@
 """T-A05: Lightweight CPU visual & kinematic Domain Gap analysis (Real vs Claude's StackEnv MuJoCo)."""
+from __future__ import annotations
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1]))
 from lekiwi_ws import REPO, WS, setup_sys_path  # noqa: E402
 
-from __future__ import annotations
 
 import json
 import sys

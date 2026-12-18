@@ -1,8 +1,8 @@
 """T-A01/A02/A03: Clean, enrich, split (41/5/5), compute train-only stats, and export 51-episode LeRobot v3 stacking dataset."""
+from __future__ import annotations
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1]))
 from lekiwi_ws import REPO, WS, setup_sys_path  # noqa: E402
 
-from __future__ import annotations
 
 import json
 from pathlib import Path

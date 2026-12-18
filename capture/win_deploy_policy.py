@@ -1,8 +1,8 @@
 """P4: Unified ACT + Residual PPO Shadow Mode & guarded real-robot deployment entrypoint."""
+from __future__ import annotations
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1]))
 from lekiwi_ws import REPO, WS, setup_sys_path  # noqa: E402
 
-from __future__ import annotations
 
 import argparse
 import json
@@ -573,7 +573,7 @@ def run_act_gc_skills(
     pol = RealPolicy(str(ACT_GC_SKILLS_BASE), 4000, device=args.device)
     pol.reset(source_est_t0=src0.tolist(), target_est_t0=tgt0.tolist())
 
-    print(f"[ACT-GC-SKILLS] Locked left-source={np.round(src0[:3]*1000,1).tolist()}mm, target={np.round(tgt0[:3]*1000,1).tolist()}mm, grasp_z={getattr(pol.pol, 'grasp_z', None)}, WRIST_SERVO={os.environ.get('STAGE08_WRIST_SERVO')}, PLACE_SERVO={os.environ.get('STAGE08_PLACE_SERVO')}, PLACE_ROLL={os.environ.get('STAGE08_PLACE_ROLL')}, RESIDUAL={getattr(pol, 'res', None) is not None}, lookahead_deg=[3,8,6,3,3]", flush=True)
+    print(f"[ACT-GC-SKILLS] Locked left-source={np.round(src0[:3]*1000,1).tolist()}mm, target={np.round(tgt0[:3]*1000,1).tolist()}mm, grasp_z={getattr(pol.pol, 'grasp_z', None)}, WRIST_SERVO={os.environ.get('STAGE08_WRIST_SERVO')}, PLACE_SERVO={os.environ.get('STAGE08_PLACE_SERVO')}, PLACE_ROLL={os.environ.get('STAGE08_PLACE_ROLL')}, RESIDUAL={getattr(pol, 'res', None) is not None}, C_SHADOW={getattr(pol, 'cs', None) is not None}, lookahead_deg=[3,8,6,3,3]", flush=True)
     print("[ACT-GC-SKILLS] 50% low-speed (60 deg/s, 75 %/s). Type START_ACT_GC_SKILLS + Enter to arm torque:", flush=True)
     while True:
         ok, line = reader.poll(timeout=0.05)
@@ -659,6 +659,7 @@ def run_act_gc_skills(
                     "wrist_log": _jsonable(getattr(pol, "wrist_log", None)),
                     "place_log": _jsonable(getattr(pol, "place_log", None)),
                     "residual_log": _jsonable(getattr(pol, "residual_log", None)),
+                    "c_shadow_log": _jsonable(getattr(pol, "c_shadow_log", None)),
                     "reasons": reasons,
                 }) + "\n")
                 frame_idx += 1
@@ -690,6 +691,121 @@ def run_act_gc_skills(
             sleep(0.01)
             if any(safe_sync_read(follower.bus, "Torque_Enable", names, retries=3).values()):
                 raise RuntimeError("Torque off readback failed!")
+    return out_dir
+
+
+def run_act_gc_skills_shadow(
+    args,
+    follower,
+    names: list[str],
+    wheels: list[str],
+    latest: dict,
+    changed: Condition,
+    jobs: list,
+) -> Path:
+    """Shadow of act_gc_skills (2026-12-18): same cube lock, RealPolicy and rate limiter, but NO register writes.
+    Every register write path on the bus is replaced by a raising stub before anything else runs; torque must read 0."""
+    from stage08.deploy_adapter import RealPolicy
+
+    def _forbid(*_a, **_k):
+        raise RuntimeError("act_gc_skills_shadow forbids register writes")
+    follower.bus.sync_write = follower.bus.write = follower.bus.enable_torque = follower.bus.disable_torque = _forbid
+
+    follower_limits = read_limits(follower, names)
+    wheel_baseline = safe_sync_read(follower.bus, "Present_Position", wheels, retries=3) if wheels else None
+    if any(safe_sync_read(follower.bus, "Torque_Enable", names, retries=3).values()):
+        raise RuntimeError("Follower torque must be 0 for shadow")
+    reader = StdinReader()
+    out_dir = Path(args.session) / f"act_gc_skills_shadow_{time_ns()}"
+    (out_dir / "front").mkdir(parents=True, exist_ok=True)
+    (out_dir / "wrist").mkdir(parents=True, exist_ok=True)
+    with changed:
+        if not changed.wait_for(lambda: len(latest) == 2, timeout=8):
+            raise RuntimeError("Two camera streams did not start")
+    src_samples, tgt_samples, last_err = [], [], "no frames"
+    for _ in range(40):
+        with changed:
+            f_bgr0 = cv2.imdecode(np.frombuffer(latest["front"][1], dtype=np.uint8), cv2.IMREAD_COLOR)
+        try:
+            s_i, t_i = lock_left_cubes(f_bgr0)
+            src_samples.append(s_i); tgt_samples.append(t_i)
+            if len(src_samples) >= 5:
+                break
+        except RuntimeError as exc:
+            last_err = str(exc)
+        sleep(0.04)
+    if len(src_samples) < 5:
+        raise RuntimeError(f"Failed to lock 2 ID=1 cubes stably across 5 frames (got {len(src_samples)}/5; last={last_err})")
+    src0, tgt0 = np.median(src_samples, axis=0), np.median(tgt_samples, axis=0)
+    spread_mm = float(np.max(np.ptp(np.asarray(src_samples)[:, :2], axis=0)) * 1000)
+    t_load = monotonic_ns()
+    pol = RealPolicy(str(ACT_GC_SKILLS_BASE), 4000, device=args.device)
+    pol.reset(source_est_t0=src0.tolist(), target_est_t0=tgt0.tolist())
+    load_s = (monotonic_ns() - t_load) / 1e9
+    print(f"[SHADOW] motor_writes=0 | left-source={np.round(src0[:3]*1000,1).tolist()}mm target={np.round(tgt0[:3]*1000,1).tolist()}mm "
+          f"lock spread {spread_mm:.1f}mm | ACT sha {pol.sha256[:12]} load {load_s:.1f}s | RESIDUAL={pol.res is not None}. q+Enter stops.", flush=True)
+    prev_stamps, frame_idx, previous = (0, 0), 0, read_joint_counts(follower.bus, names)
+    started = monotonic_ns()
+    stop_reason = "timeout"
+    lo, hi = pol.kin.limits[:, 0], pol.kin.limits[:, 1]
+    try:
+        with (out_dir / "samples.jsonl").open("w", encoding="utf-8") as log_f:
+            while (monotonic_ns() - started) / 1e9 < args.seconds:
+                tick = monotonic_ns()
+                ok, line = reader.poll(timeout=0.0)
+                if ok and (line is None or line.strip().lower() in ("q", "quit", "exit")):
+                    stop_reason = "operator_quit"; break
+                for job in jobs:
+                    if job.done():
+                        job.result(); raise RuntimeError("Camera worker stopped")
+                with changed:
+                    if not changed.wait_for(lambda: all(latest[n][0] > s for n, s in zip(("front", "wrist"), prev_stamps)), timeout=0.20):
+                        raise RuntimeError("Camera update timeout")
+                    (f_ns, f_bytes), (w_ns, w_bytes) = latest["front"], latest["wrist"]
+                prev_stamps = (f_ns, w_ns)
+                check_wheels(follower.bus, wheels, wheel_baseline)
+                if frame_idx % 30 == 0 and any(safe_sync_read(follower.bus, "Torque_Enable", names, retries=3).values()):
+                    raise RuntimeError("Torque became enabled during shadow")
+                measured = read_joint_counts(follower.bus, names)
+                f_state = scaled(measured, follower_limits)
+                f_rgb = cv2.cvtColor(cv2.imdecode(np.frombuffer(f_bytes, dtype=np.uint8), cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)
+                w_rgb = cv2.cvtColor(cv2.imdecode(np.frombuffer(w_bytes, dtype=np.uint8), cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)
+                t0 = monotonic_ns()
+                q_cmd = np.asarray(pol.step(f_rgb, w_rgb, f_state), dtype=np.float64)
+                infer_ms = (monotonic_ns() - t0) / 1e6
+                goal, reasons = targets_with_diag(deg_to_counts(q_cmd, follower_limits), follower_limits, follower_limits, measured, previous,
+                                                  max_deg_s=60.0, max_grip_pct_s=75.0, lookahead_deg_override=[3.0, 8.0, 6.0, 3.0, 3.0])
+                previous = goal   # what the real loop WOULD send; never written
+                if frame_idx % 3 == 0:
+                    (out_dir / "front" / f"{frame_idx:06d}.jpg").write_bytes(f_bytes)
+                    (out_dir / "wrist" / f"{frame_idx:06d}.jpg").write_bytes(w_bytes)
+                log_f.write(json.dumps({
+                    "frame_index": frame_idx, "timestamp_ns": time_ns(), "cam_skew_ms": round(abs(f_ns - w_ns) / 1e6, 1),
+                    "infer_ms": round(infer_ms, 1), "phase": int(pol.phase), "mode": str(pol.mode),
+                    "follower_state": np.round(f_state, 3).tolist(), "q_cmd": np.round(q_cmd, 3).tolist(),
+                    "would_send": np.round(scaled(goal, follower_limits), 3).tolist(),
+                    "q_cmd_in_limits": bool(np.all(q_cmd >= lo - 1e-6) and np.all(q_cmd <= hi + 1e-6)),
+                    "ee_fk_mm": np.round(pol.kin.fk(f_state) * 1000, 1).tolist(),
+                    "ee_cmd_mm": np.round(pol.kin.fk(q_cmd) * 1000, 1).tolist(),
+                    "wrist_log": json.loads(json.dumps(pol.wrist_log, default=lambda v: v.tolist() if hasattr(v, "tolist") else float(v))),
+                    "residual_log": json.loads(json.dumps(pol.residual_log, default=lambda v: v.tolist() if hasattr(v, "tolist") else float(v))),
+                    "c_shadow_log": json.loads(json.dumps(getattr(pol, "c_shadow_log", None), default=lambda v: v.tolist() if hasattr(v, "tolist") else float(v))),
+                    "reasons": reasons,
+                }) + "\n")
+                frame_idx += 1
+                wait_s = max(0.0, (tick + PERIOD_NS - 2_000_000 - monotonic_ns()) / 1e9)
+                if wait_s > 0:
+                    sleep(wait_s)
+    except BaseException as exc:
+        stop_reason = f"exception:{type(exc).__name__}:{exc}"
+        raise
+    finally:
+        (out_dir / "episode.json").write_text(json.dumps({
+            "episode_id": out_dir.name, "mode": "act_gc_skills_shadow", "motor_writes": 0, "frames": frame_idx, "stop_reason": stop_reason,
+            "source_t0_mm": np.round(src0[:3]*1000, 1).tolist(), "target_t0_mm": np.round(tgt0[:3]*1000, 1).tolist(),
+            "lock_spread_mm": round(spread_mm, 1), "policy_load_s": round(load_s, 1), "act_sha256": pol.sha256,
+            "env": {k: v for k, v in os.environ.items() if k.startswith("STAGE08_")}}, indent=2), encoding="utf-8")
+    print(f"[SHADOW] {stop_reason} ({frame_idx} frames, motor_writes=0) -> {out_dir}", flush=True)
     return out_dir
 
 
@@ -824,7 +940,7 @@ def main(argv=None) -> int:
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("session", type=Path)
-    parser.add_argument("--mode", choices=("shadow", "v6_autonomous", "act_gc_hover", "act_gc_grasp", "act_gc_skills"), default="shadow")
+    parser.add_argument("--mode", choices=("shadow", "v6_autonomous", "act_gc_hover", "act_gc_grasp", "act_gc_skills", "act_gc_skills_shadow"), default="shadow")
     parser.add_argument("--cube-rule", choices=("source_is_left", "source_is_right"), default="source_is_left")
     parser.add_argument("--allow-motor-write", action="store_true")
     parser.add_argument("--act-index", type=Path, default=DEFAULT_ACT_V3_CKPT)
@@ -855,14 +971,23 @@ def main(argv=None) -> int:
     if args.mode in ("act_gc_hover", "act_gc_grasp") and args.act_index == DEFAULT_ACT_V3_CKPT:
         args.act_index = DEFAULT_ACT_GC_CKPT
         args.stats_path = DEFAULT_ACT_GC_STATS
-    v6_policy = V6RealPolicy(cube_rule=args.cube_rule)
-    policy = UnifiedStackingPolicy(args.act_index, args.stats_path, args.residual_ckpt, device=args.device, chunk_offset=args.chunk_offset)
+    # 2026-12-18: act_gc_skills* load their own RealPolicy; the legacy V3 ACT weights were removed in the 12-17 cleanup.
+    if args.mode.startswith("act_gc_skills"):
+        v6_policy = policy = None
+    else:
+        v6_policy = V6RealPolicy(cube_rule=args.cube_rule)
+        policy = UnifiedStackingPolicy(args.act_index, args.stats_path, args.residual_ckpt, device=args.device, chunk_offset=args.chunk_offset)
     if args.follower_kind == "lekiwi":
         follower = LeKiwi(LeKiwiConfig(port=str(args.follower), id=args.follower_id, calibration_dir=CALIBRATION_ROOT / "robots/lekiwi", cameras={}))
         names, wheels = [f"arm_{j}" for j in JOINTS], list(follower.base_motors)
     else:
         follower = SO101Follower(SO101FollowerConfig(port=str(args.follower), id=args.follower_id, calibration_dir=CALIBRATION_ROOT / "robots/so_follower"))
         names, wheels = list(JOINTS), []
+
+    if args.mode == "act_gc_skills_shadow":
+        def _forbid_write(*_a, **_k):
+            raise RuntimeError("act_gc_skills_shadow forbids register writes")
+        follower.bus.sync_write = follower.bus.write = follower.bus.enable_torque = follower.bus.disable_torque = _forbid_write
 
     latest, changed, stop = {}, Condition(), Event()
     with ExitStack() as stack:
@@ -875,6 +1000,8 @@ def main(argv=None) -> int:
         jobs = [pool.submit(camera_frames, getattr(args, v), v, latest, changed, stop) for v in ("front", "wrist")]
         if args.mode == "v6_autonomous":
             run_v6_autonomous(args, v6_policy, follower, names, wheels, latest, changed, jobs)
+        elif args.mode == "act_gc_skills_shadow":
+            run_act_gc_skills_shadow(args, follower, names, wheels, latest, changed, jobs)
         elif args.mode == "act_gc_skills":
             run_act_gc_skills(args, follower, names, wheels, latest, changed, jobs)
         elif args.mode in ("act_gc_hover", "act_gc_grasp"):

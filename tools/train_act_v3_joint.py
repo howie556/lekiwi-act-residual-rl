@@ -1,8 +1,8 @@
 """ACT V3 Real+Sim balanced joint trainer (41 real train + Stage08 raw sim demos, train-only stats)."""
+from __future__ import annotations
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1]))
 from lekiwi_ws import REPO, WS, setup_sys_path  # noqa: E402
 
-from __future__ import annotations
 
 import argparse
 import json

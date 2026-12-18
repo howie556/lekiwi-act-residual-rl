@@ -1,8 +1,8 @@
 """Fine-tune ACT V3-003000 on 41 real TRAIN + 19 T4 release/retreat + Stage08 sim demos with retreat oversampling."""
+from __future__ import annotations
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1]))
 from lekiwi_ws import REPO, WS, setup_sys_path  # noqa: E402
 
-from __future__ import annotations
 
 import argparse
 import json

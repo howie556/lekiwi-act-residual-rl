@@ -1,8 +1,8 @@
 """Continued ACT V3 training on 73 real demos (41 train + 19 T4 + 13 inc20) + sim with real_segments phase weighting."""
+from __future__ import annotations
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parents[1]))
 from lekiwi_ws import REPO, WS, setup_sys_path  # noqa: E402
 
-from __future__ import annotations
 
 import argparse
 import json
